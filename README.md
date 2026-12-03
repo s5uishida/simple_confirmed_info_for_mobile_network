@@ -54,7 +54,7 @@ Also, please note that there may be cases where I have not been able to confirm 
 
 | Role | Version | Commit & Date | OS | CPU<br>(Min) | Mem<br>(Min) | HDD<br>(Min) |
 | --- | --- | --- | --- | --- | --- | --- |
-| UPF | 2.2.1+<br>(+[patch](https://github.com/s5uishida/install_oai_upf/tree/main#get_patch)) | `974452087bd9878b4c9df43cd08bcaf83f21ae59`<br>2026.11.27 | Ubuntu<br>24.04 | 1 | 6GB | 20GB |
+| UPF | 2.2.1+<br>(+[patch](https://github.com/s5uishida/install_oai_upf/tree/main#get_patch)) | `617264e3213a8ca1659fd1fb059fad0fb58c1c19`<br>2026.12.01 | Ubuntu<br>24.04 | 1 | 6GB | 20GB |
 
 ### [UERANSIM](https://github.com/aligungr/UERANSIM)
 
