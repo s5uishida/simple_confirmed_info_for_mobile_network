@@ -60,7 +60,7 @@ Also, please note that there may be cases where I have not been able to confirm 
 
 | Role | Version | Commit & Date | OS | CPU<br>(Min) | Mem<br>(Min) | HDD<br>(Min) |
 | --- | --- | --- | --- | --- | --- | --- |
-| RAN & UE | 3.3.0+ | `4f45e18f80b0684f7d6e29f1fea0f579e9243d68`<br>2026.10.14 | Ubuntu<br>24.04 | 1 | 1GB | 10GB |
+| RAN & UE | 3.3.0+ | `cc7318760f0b67f19fb32b79af70e36c0f5d5041`<br>2026.12.05 | Ubuntu<br>24.04 | 1 | 1GB | 10GB |
 
 ### [OCUDU](https://gitlab.com/ocudu/ocudu) - Successor to srsRAN_Project
 
