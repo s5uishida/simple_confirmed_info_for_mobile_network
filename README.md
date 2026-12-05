@@ -27,15 +27,15 @@ Also, please note that there may be cases where I have not been able to confirm 
 
 | Role | Version | Commit & Date | OS | CPU<br>(Min) | Mem<br>(Min) | HDD<br>(Min) |
 | --- | --- | --- | --- | --- | --- | --- |
-| C-Plane | 2.8.0+ | `b60aad44e71b3f62c93440992a8b18cb67953c87`<br>2026.10.31 | Ubuntu<br>24.04 | 1 | 2GB | 20GB |
-| UPF | 2.8.0+ | `b60aad44e71b3f62c93440992a8b18cb67953c87`<br>2026.10.31 | Ubuntu<br>24.04 | 1 | 1GB | 10GB |
+| C-Plane | 2.8.0+ | `0c6d13601a33dfea05f7f54126ebddf6bf93cef8`<br>2026.12.05 | Ubuntu<br>24.04 | 1 | 2GB | 20GB |
+| UPF | 2.8.0+ | `0c6d13601a33dfea05f7f54126ebddf6bf93cef8`<br>2026.12.05 | Ubuntu<br>24.04 | 1 | 1GB | 10GB |
 
 ### [free5GC](https://github.com/free5gc/free5gc)
 
 | Role | Version | Commit & Date | OS | CPU<br>(Min) | Mem<br>(Min) | HDD<br>(Min) |
 | --- | --- | --- | --- | --- | --- | --- |
-| C-Plane | 4.3.0+ | `31e07dd9e858c3de5b2403b22507aa8716daeb27`<br>2026.11.15<br>**(Latest nightly build on 2026.11.18)** | Ubuntu<br>24.04 | 1 | 2GB | 20GB |
-| [UPF](https://github.com/free5gc/go-upf) | 1.3.0+ | `f337173508fb8bf7a8534fb14de9277b95b83d07`<br>2026.11.14 | Ubuntu<br>24.04 | 1 | 1GB | 10GB |
+| C-Plane | 4.3.0+ | `bd50ae500d0bcd44a39a2424526374a40aa86ccf`<br>2026.12.04<br>**(Latest nightly build on 2026.12.04)** | Ubuntu<br>24.04 | 1 | 2GB | 20GB |
+| [UPF](https://github.com/free5gc/go-upf) | 1.3.0+ | `64e063dbf81a6c292199d27428048f549ef69a80`<br>2026.11.30 | Ubuntu<br>24.04 | 1 | 1GB | 10GB |
 | [gtp5g](https://github.com/free5gc/gtp5g)<br>(UPF) | 0.10.3 | `248720fb7f18bac51ee3b4dbdffc8e5c97d47e85`<br>2026.10.16 | -- | -- | -- | -- |
 
 ### [UPG-VPP](https://github.com/travelping/upg-vpp)
