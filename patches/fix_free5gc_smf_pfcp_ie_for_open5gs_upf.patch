@@ -1,0 +1,47 @@
+diff -ur smf.orig/internal/pfcp/message/build_establishment.go smf/internal/pfcp/message/build_establishment.go
+--- smf.orig/internal/pfcp/message/build_establishment.go	2026-12-05 21:01:05.202951459 +0900
++++ smf/internal/pfcp/message/build_establishment.go	2026-12-08 02:40:50.519326884 +0900
+@@ -389,9 +389,9 @@
+ 		// Table 7.5.2.3-1); they are kept for the activation.
+ 		children = append(children, newApplyActionIE(far.ApplyAction))
+ 	case far.ForwardingParameters == nil:
+-		children = append(children, ie.NewApplyAction(0x01)) // DROP
++		children = append(children, ie.NewApplyAction(0x01, 0x00)) // DROP
+ 	default:
+-		children = append(children, ie.NewApplyAction(0x02)) // FORW
++		children = append(children, ie.NewApplyAction(0x02, 0x00)) //FORW
+ 	}
+ 	if far.ForwardingParameters != nil {
+ 		forwardingParameters, err := newForwardingParametersIE(far.ForwardingParameters)
+diff -ur smf.orig/internal/pfcp/message/build_modification.go smf/internal/pfcp/message/build_modification.go
+--- smf.orig/internal/pfcp/message/build_modification.go	2026-12-05 21:01:05.202951459 +0900
++++ smf/internal/pfcp/message/build_modification.go	2026-12-08 02:41:00.119747552 +0900
+@@ -243,10 +243,7 @@
+ 		boolMask(action.Ddpn, 0x04) |
+ 		boolMask(action.Fssm, 0x08) |
+ 		boolMask(action.Mbsu, 0x10)
+-	if second != 0 {
+-		return ie.NewApplyAction(first, second)
+-	}
+-	return ie.NewApplyAction(first)
++	return ie.NewApplyAction(first, second)
+ }
+ 
+ func newUpdateForwardingParametersIE(parameters *context.ForwardingParameters) (*ie.IE, error) {
+diff -ur smf.orig/internal/pfcp/pfcptype/objects.go smf/internal/pfcp/pfcptype/objects.go
+--- smf.orig/internal/pfcp/pfcptype/objects.go	2026-12-08 02:10:13.825847134 +0900
++++ smf/internal/pfcp/pfcptype/objects.go	2026-12-08 02:40:28.199348872 +0900
+@@ -264,12 +264,7 @@
+ func (r ReportingTrigger) IE() *ie.IE {
+ 	b := make([]byte, 4)
+ 	binary.LittleEndian.PutUint32(b, r.Flags)
+-	if b[2] != 0 {
+-		return ie.NewReportingTriggers(b[:3]...)
+-	}
+-
+-	// go-pfcp requires the two-octet form used by the R15 Reporting Triggers IE.
+-	return ie.NewReportingTriggers(b[:2]...)
++	return ie.NewReportingTriggers(b[:3]...)
+ }
+ 
+ func (r *ReportingTrigger) SetPERIO() { r.Flags |= RPT_TRIG_PERIO }

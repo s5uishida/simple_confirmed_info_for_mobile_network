@@ -1,0 +1,24 @@
+diff -ur open5gs.orig/src/smf/gx-handler.c open5gs/src/smf/gx-handler.c
+--- open5gs.orig/src/smf/gx-handler.c	2026-09-28 21:35:32.000000000 +0900
++++ open5gs/src/smf/gx-handler.c	2026-10-03 19:04:31.624742704 +0900
+@@ -282,7 +282,7 @@
+     /* Set UE-to-CP Flow-Description and Outer-Header-Creation */
+     up2cp_pdr->flow[up2cp_pdr->num_of_flow].fd = 1;
+     up2cp_pdr->flow[up2cp_pdr->num_of_flow].description =
+-        (char *)"permit out 58 from ff02::2/128 to assigned";
++        (char *)"permit out 58 from any to assigned";
+     up2cp_pdr->num_of_flow++;
+ 
+     ogs_assert(OGS_OK ==
+diff -ur open5gs.orig/src/smf/npcf-handler.c open5gs/src/smf/npcf-handler.c
+--- open5gs.orig/src/smf/npcf-handler.c	2026-09-28 21:35:32.000000000 +0900
++++ open5gs/src/smf/npcf-handler.c	2026-10-03 19:04:45.699879211 +0900
+@@ -728,7 +728,7 @@
+     /* Set UE-to-CP Flow-Description and Outer-Header-Creation */
+     up2cp_pdr->flow[up2cp_pdr->num_of_flow].fd = 1;
+     up2cp_pdr->flow[up2cp_pdr->num_of_flow].description =
+-        (char *)"permit out 58 from ff02::2/128 to assigned";
++        (char *)"permit out 58 from any to assigned";
+     up2cp_pdr->num_of_flow++;
+ 
+     ogs_assert(OGS_OK ==
