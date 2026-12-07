@@ -118,6 +118,8 @@ Below are the results of confirming the operation of ping and iperf3 in my envir
 | | | | OAI-CN5G-UPF **[8][9]** | Separate | OK | OK |
 | | | free5GC | free5GC (go-upf) | Separate | OK | OK |
 | | | | | Same | OK | OK |
+| | | | Open5GS **[11]** | Separate | OK | OK |
+| | | | | Same | OK | OK |
 | | | | UPG-VPP **[3]** | Separate | OK | OK |
 | | | | eUPF | Separate | OK | OK |
 | | | | OAI-CN5G-UPF **[8]** | Separate | OK | OK |
@@ -130,6 +132,8 @@ Below are the results of confirming the operation of ping and iperf3 in my envir
 | | | | OAI-CN5G-UPF **[8][9]** | Separate | OK | OK |
 | | | free5GC | free5GC (go-upf) | Separate | OK | OK |
 | | | | | Same | OK | OK |
+| | | | Open5GS **[11]** | Separate | OK | OK |
+| | | | | Same | OK | OK |
 | | | | UPG-VPP **[1][3]** | Separate | OK | OK |
 | | | | eUPF | Separate | OK | OK |
 | | | | OAI-CN5G-UPF **[8]** | Separate | OK | OK |
@@ -141,6 +145,8 @@ Below are the results of confirming the operation of ping and iperf3 in my envir
 | | | | eUPF | Separate | OK | OK |
 | | | | OAI-CN5G-UPF **[8][9]** | Separate | OK | OK |
 | | | free5GC | free5GC (go-upf) | Separate | OK | OK |
+| | | | | Same | OK | OK |
+| | | | Open5GS **[11]** | Separate | OK | OK |
 | | | | | Same | OK | OK |
 | | | | UPG-VPP **[3]** | Separate | OK | OK |
 | | | | eUPF | Separate | OK | OK |
@@ -199,31 +205,91 @@ Below are the results of confirming the operation of ping and iperf3 in my envir
    1. The eBPF/XDP-based OAI-CN5G-UPF requires the QFI in PDU session container within GTP-U extension header for uplink packets. Therefore, it does not support 4G.
 
 9. The Flow Description of the SDF Filter in OAI-CN5G-UPF currently does not support IPv6. Therefore, to interoperate with Open5GS SMF, I built Open5GS with the following temporary workarounds.
-    ```diff
-    diff -ur open5gs.orig/src/smf/gx-handler.c open5gs/src/smf/gx-handler.c
-    --- open5gs.orig/src/smf/gx-handler.c   2026-09-28 21:35:32.000000000 +0900
-    +++ open5gs/src/smf/gx-handler.c        2026-10-03 19:04:31.624742704 +0900
-    @@ -282,7 +282,7 @@
-         /* Set UE-to-CP Flow-Description and Outer-Header-Creation */
-         up2cp_pdr->flow[up2cp_pdr->num_of_flow].fd = 1;
-         up2cp_pdr->flow[up2cp_pdr->num_of_flow].description =
-    -        (char *)"permit out 58 from ff02::2/128 to assigned";
-    +        (char *)"permit out 58 from any to assigned";
-         up2cp_pdr->num_of_flow++;
-     
-         ogs_assert(OGS_OK ==
-    diff -ur open5gs.orig/src/smf/npcf-handler.c open5gs/src/smf/npcf-handler.c
-    --- open5gs.orig/src/smf/npcf-handler.c 2026-09-28 21:35:32.000000000 +0900
-    +++ open5gs/src/smf/npcf-handler.c      2026-10-03 19:04:45.699879211 +0900
-    @@ -728,7 +728,7 @@
-         /* Set UE-to-CP Flow-Description and Outer-Header-Creation */
-         up2cp_pdr->flow[up2cp_pdr->num_of_flow].fd = 1;
-         up2cp_pdr->flow[up2cp_pdr->num_of_flow].description =
-    -        (char *)"permit out 58 from ff02::2/128 to assigned";
-    +        (char *)"permit out 58 from any to assigned";
-         up2cp_pdr->num_of_flow++;
-     
-         ogs_assert(OGS_OK ==
-    ```
+
+<details><summary>change_open5gs_smf_sdf_flow_desc_for_oai_upf.patch</summary>
+
+```diff
+diff -ur open5gs.orig/src/smf/gx-handler.c open5gs/src/smf/gx-handler.c
+--- open5gs.orig/src/smf/gx-handler.c   2026-09-28 21:35:32.000000000 +0900
++++ open5gs/src/smf/gx-handler.c        2026-10-03 19:04:31.624742704 +0900
+@@ -282,7 +282,7 @@
+     /* Set UE-to-CP Flow-Description and Outer-Header-Creation */
+     up2cp_pdr->flow[up2cp_pdr->num_of_flow].fd = 1;
+     up2cp_pdr->flow[up2cp_pdr->num_of_flow].description =
+-        (char *)"permit out 58 from ff02::2/128 to assigned";
++        (char *)"permit out 58 from any to assigned";
+     up2cp_pdr->num_of_flow++;
+ 
+     ogs_assert(OGS_OK ==
+diff -ur open5gs.orig/src/smf/npcf-handler.c open5gs/src/smf/npcf-handler.c
+--- open5gs.orig/src/smf/npcf-handler.c 2026-09-28 21:35:32.000000000 +0900
++++ open5gs/src/smf/npcf-handler.c      2026-10-03 19:04:45.699879211 +0900
+@@ -728,7 +728,7 @@
+     /* Set UE-to-CP Flow-Description and Outer-Header-Creation */
+     up2cp_pdr->flow[up2cp_pdr->num_of_flow].fd = 1;
+     up2cp_pdr->flow[up2cp_pdr->num_of_flow].description =
+-        (char *)"permit out 58 from ff02::2/128 to assigned";
++        (char *)"permit out 58 from any to assigned";
+     up2cp_pdr->num_of_flow++;
+ 
+     ogs_assert(OGS_OK ==
+```
+
+</details>
 
 10. If `GBR QoS Flow Information` is not included in `PDU SESSION RESOURCE SETUP REQUEST` message from AMF to gNodeB, please set the 5QI value registered for the UE to Non-GBR (e.g., 9) rather than GBR.
+11. To interoperate free5GC SMF with Open5GS UPF, I built free5GC SMF with the following temporary workarounds: supporting a 2-byte length for `Apply Action IE` and a 3-byte length for `Reporting Triggers IE`, respectively.
+
+<details><summary>fix_free5gc_smf_pfcp_ie_for_open5gs_upf.patch</summary>
+
+```diff
+diff -ur smf.orig/internal/pfcp/message/build_establishment.go smf/internal/pfcp/message/build_establishment.go
+--- smf.orig/internal/pfcp/message/build_establishment.go       2026-12-05 21:01:05.202951459 +0900
++++ smf/internal/pfcp/message/build_establishment.go    2026-12-08 02:40:50.519326884 +0900
+@@ -389,9 +389,9 @@
+                // Table 7.5.2.3-1); they are kept for the activation.
+                children = append(children, newApplyActionIE(far.ApplyAction))
+        case far.ForwardingParameters == nil:
+-               children = append(children, ie.NewApplyAction(0x01)) // DROP
++               children = append(children, ie.NewApplyAction(0x01, 0x00)) // DROP
+        default:
+-               children = append(children, ie.NewApplyAction(0x02)) // FORW
++               children = append(children, ie.NewApplyAction(0x02, 0x00)) //FORW
+        }
+        if far.ForwardingParameters != nil {
+                forwardingParameters, err := newForwardingParametersIE(far.ForwardingParameters)
+diff -ur smf.orig/internal/pfcp/message/build_modification.go smf/internal/pfcp/message/build_modification.go
+--- smf.orig/internal/pfcp/message/build_modification.go        2026-12-05 21:01:05.202951459 +0900
++++ smf/internal/pfcp/message/build_modification.go     2026-12-08 02:41:00.119747552 +0900
+@@ -243,10 +243,7 @@
+                boolMask(action.Ddpn, 0x04) |
+                boolMask(action.Fssm, 0x08) |
+                boolMask(action.Mbsu, 0x10)
+-       if second != 0 {
+-               return ie.NewApplyAction(first, second)
+-       }
+-       return ie.NewApplyAction(first)
++       return ie.NewApplyAction(first, second)
+ }
+ 
+ func newUpdateForwardingParametersIE(parameters *context.ForwardingParameters) (*ie.IE, error) {
+diff -ur smf.orig/internal/pfcp/pfcptype/objects.go smf/internal/pfcp/pfcptype/objects.go
+--- smf.orig/internal/pfcp/pfcptype/objects.go  2026-12-08 02:10:13.825847134 +0900
++++ smf/internal/pfcp/pfcptype/objects.go       2026-12-08 02:40:28.199348872 +0900
+@@ -264,12 +264,7 @@
+ func (r ReportingTrigger) IE() *ie.IE {
+        b := make([]byte, 4)
+        binary.LittleEndian.PutUint32(b, r.Flags)
+-       if b[2] != 0 {
+-               return ie.NewReportingTriggers(b[:3]...)
+-       }
+-
+-       // go-pfcp requires the two-octet form used by the R15 Reporting Triggers IE.
+-       return ie.NewReportingTriggers(b[:2]...)
++       return ie.NewReportingTriggers(b[:3]...)
+ }
+ 
+ func (r *ReportingTrigger) SetPERIO() { r.Flags |= RPT_TRIG_PERIO }
+```
+
+</details>
