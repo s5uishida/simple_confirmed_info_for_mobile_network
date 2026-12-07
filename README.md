@@ -132,8 +132,8 @@ Below are the results of confirming the operation of ping and iperf3 in my envir
 | | | | OAI-CN5G-UPF **[8][9]** | Separate | OK | OK |
 | | | free5GC | free5GC (go-upf) | Separate | OK | OK |
 | | | | | Same | OK | OK |
-| | | | Open5GS **[11]** | Separate | OK | OK |
-| | | | | Same | OK | OK |
+| | | | Open5GS **[11]** | Separate | -- | -- |
+| | | | | Same | -- | -- |
 | | | | UPG-VPP **[1][3]** | Separate | OK | OK |
 | | | | eUPF | Separate | OK | OK |
 | | | | OAI-CN5G-UPF **[8]** | Separate | OK | OK |
