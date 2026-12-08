@@ -118,8 +118,6 @@ Below are the results of confirming the operation of ping and iperf3 in my envir
 | | | | OAI-CN5G-UPF **[8][9]** | Separate | OK | OK |
 | | | free5GC | free5GC (go-upf) | Separate | OK | OK |
 | | | | | Same | OK | OK |
-| | | | Open5GS **[11]** | Separate | OK | OK |
-| | | | | Same | OK | OK |
 | | | | UPG-VPP **[3]** | Separate | OK | OK |
 | | | | eUPF | Separate | OK | OK |
 | | | | OAI-CN5G-UPF **[8]** | Separate | OK | OK |
@@ -132,8 +130,6 @@ Below are the results of confirming the operation of ping and iperf3 in my envir
 | | | | OAI-CN5G-UPF **[8][9]** | Separate | OK | OK |
 | | | free5GC | free5GC (go-upf) | Separate | OK | OK |
 | | | | | Same | OK | OK |
-| | | | Open5GS **[11]** | Separate | NG **[12]** | NG **[12]** |
-| | | | | Same | NG **[12]** | NG **[12]** |
 | | | | UPG-VPP **[1][3]** | Separate | OK | OK |
 | | | | eUPF | Separate | OK | OK |
 | | | | OAI-CN5G-UPF **[8]** | Separate | OK | OK |
@@ -145,8 +141,6 @@ Below are the results of confirming the operation of ping and iperf3 in my envir
 | | | | eUPF | Separate | OK | OK |
 | | | | OAI-CN5G-UPF **[8][9]** | Separate | OK | OK |
 | | | free5GC | free5GC (go-upf) | Separate | OK | OK |
-| | | | | Same | OK | OK |
-| | | | Open5GS **[11]** | Separate | OK | OK |
 | | | | | Same | OK | OK |
 | | | | UPG-VPP **[3]** | Separate | OK | OK |
 | | | | eUPF | Separate | OK | OK |
@@ -238,7 +232,7 @@ diff -ur open5gs.orig/src/smf/npcf-handler.c open5gs/src/smf/npcf-handler.c
 </details>
 
 10. If `GBR QoS Flow Information` is not included in `PDU SESSION RESOURCE SETUP REQUEST` message from AMF to gNodeB, please set the 5QI value registered for the UE to Non-GBR (e.g., 9) rather than GBR.
-11. To interoperate free5GC SMF with Open5GS UPF, I built free5GC SMF with the following temporary workarounds: supporting a 2-byte length for `Apply Action IE` and a 3-byte length for `Reporting Triggers IE`, respectively.
+11. To interoperate free5GC SMF with Open5GS UPF, I built free5GC SMF with the following temporary workarounds: supporting a 2-byte length for `Apply Action IE` and a 3-byte length for `Reporting Triggers IE`, respectively. However, in my environment, it appears that the GTP-U downlink packets in this configuration do not contain a `PDU Session Container`, causing the packets to be dropped at the OCUDU gNodeB. On the other hand, UERANSIM and PacketRusher seem to accept such downlink packets.
 
 <details><summary>fix_free5gc_smf_pfcp_ie_for_open5gs_upf.patch</summary>
 
@@ -293,5 +287,3 @@ diff -ur smf.orig/internal/pfcp/pfcptype/objects.go smf/internal/pfcp/pfcptype/o
 ```
 
 </details>
-
-12. In my environment, it appears that the GTP-U downlink packets in this configuration do not contain a `PDU Session Container`, causing the packets to be dropped at the OCUDU gNodeB.
