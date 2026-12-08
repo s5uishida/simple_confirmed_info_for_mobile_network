@@ -132,8 +132,8 @@ Below are the results of confirming the operation of ping and iperf3 in my envir
 | | | | OAI-CN5G-UPF **[8][9]** | Separate | OK | OK |
 | | | free5GC | free5GC (go-upf) | Separate | OK | OK |
 | | | | | Same | OK | OK |
-| | | | Open5GS **[11]** | Separate | -- | -- |
-| | | | | Same | -- | -- |
+| | | | Open5GS **[11]** | Separate | NG **[12]** | NG **[12]** |
+| | | | | Same | NG **[12]** | NG **[12]** |
 | | | | UPG-VPP **[1][3]** | Separate | OK | OK |
 | | | | eUPF | Separate | OK | OK |
 | | | | OAI-CN5G-UPF **[8]** | Separate | OK | OK |
@@ -293,3 +293,5 @@ diff -ur smf.orig/internal/pfcp/pfcptype/objects.go smf/internal/pfcp/pfcptype/o
 ```
 
 </details>
+
+12. In my environment, it appears that the GTP-U downlink packets in this configuration do not contain a `PDU Session Container`, causing the packets to be dropped at the OCUDU gNodeB.
