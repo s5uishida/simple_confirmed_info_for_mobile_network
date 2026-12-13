@@ -27,8 +27,8 @@ Also, please note that there may be cases where I have not been able to confirm 
 
 | Role | Version | Commit & Date | OS | CPU<br>(Min) | Mem<br>(Min) | HDD<br>(Min) |
 | --- | --- | --- | --- | --- | --- | --- |
-| C-Plane | 2.8.0+ | `0c6d13601a33dfea05f7f54126ebddf6bf93cef8`<br>2026.12.05 | Ubuntu<br>24.04 | 1 | 2GB | 20GB |
-| UPF | 2.8.0+ | `0c6d13601a33dfea05f7f54126ebddf6bf93cef8`<br>2026.12.05 | Ubuntu<br>24.04 | 1 | 1GB | 10GB |
+| C-Plane | 2.8.0+ | `aa8b0e541d430762c1f6b04200373108eadeb4e4`<br>2026.12.12 | Ubuntu<br>24.04 | 1 | 2GB | 20GB |
+| UPF | 2.8.0+ | `aa8b0e541d430762c1f6b04200373108eadeb4e4`<br>2026.12.12 | Ubuntu<br>24.04 | 1 | 1GB | 10GB |
 
 ### [free5GC](https://github.com/free5gc/free5gc)
 
@@ -60,7 +60,7 @@ Also, please note that there may be cases where I have not been able to confirm 
 
 | Role | Version | Commit & Date | OS | CPU<br>(Min) | Mem<br>(Min) | HDD<br>(Min) |
 | --- | --- | --- | --- | --- | --- | --- |
-| RAN & UE | 3.4.0 | `29cfa8914d2db011ae7573fa09d06271928ccb95`<br>2026.12.05 | Ubuntu<br>24.04 | 1 | 1GB | 10GB |
+| RAN & UE | 3.4.0+ | `e22e057c6c460ccc5df0d8604b53f1e2dc0890c2`<br>2026.12.12 | Ubuntu<br>24.04 | 1 | 1GB | 10GB |
 
 ### [OCUDU](https://gitlab.com/ocudu/ocudu) - Successor to srsRAN_Project
 
