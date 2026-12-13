@@ -35,7 +35,7 @@ Also, please note that there may be cases where I have not been able to confirm 
 | Role | Version | Commit & Date | OS | CPU<br>(Min) | Mem<br>(Min) | HDD<br>(Min) |
 | --- | --- | --- | --- | --- | --- | --- |
 | C-Plane | 4.3.0+ | `780b3f35373c8d68853a1fda6b14a58ec88bb46e`<br>2026.12.09<br>**(Latest nightly build on 2026.12.12)** | Ubuntu<br>24.04 | 1 | 2GB | 20GB |
-| [UPF](https://github.com/free5gc/go-upf) | 1.3.0+ | `64e063dbf81a6c292199d27428048f549ef69a80`<br>2026.11.30 | Ubuntu<br>24.04 | 1 | 1GB | 10GB |
+| [UPF](https://github.com/free5gc/go-upf) | 1.3.0+ | `dacae19076fa4990ca3227a4ca8ffdfa4e119412`<br>2026.12.07 | Ubuntu<br>24.04 | 1 | 1GB | 10GB |
 | [gtp5g](https://github.com/free5gc/gtp5g)<br>(UPF) | 0.10.3 | `248720fb7f18bac51ee3b4dbdffc8e5c97d47e85`<br>2026.10.16 | -- | -- | -- | -- |
 
 ### [UPG-VPP](https://github.com/travelping/upg-vpp)
